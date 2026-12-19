@@ -1,3 +1,14 @@
+function incOpacity(elem) {
+    let elemStyle = elem.getAttribute("style");
+    let currentOpacity = Number.parseFloat(elemStyle.substring(
+	(elemStyle.search("opacity: ") + "opacity: ".length),
+	(elemStyle.search("opacity: ") + "opacity: ".length + 3)
+    ));
+    if (currentOpacity <= 1.0) {
+	elem.style.opacity = `${currentOpacity + 0.1}`;
+    }
+}
+
 function randRGB() {
     return Math.floor(Math.random() * 256);
 }
@@ -11,12 +22,14 @@ function fillMainContainer(size) {
 	    let bar = document.createElement("div");
 	    rowContainer.appendChild(bar);
 	    bar.classList.add("bar");
+	    bar.style.opacity = "0";
 	}
     }
 }
 
 function barPaintOver(event) {
     if (event.target.classList.contains("bar")) {
+	incOpacity(event.target);
 	event.target.style.backgroundColor = `rgb(${randRGB()} ${randRGB()} ${randRGB()})`;
     }
 }
