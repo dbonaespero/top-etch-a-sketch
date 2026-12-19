@@ -40,7 +40,7 @@ function addPaintingAbility() {
 
 function resizeMainContainer(event) {
     let size = Number(prompt("Enter the size of the new grid. Max size is 100"));
-    if (Number.isInteger(size) || size < 0) {
+    if (!size || size < 0 || size === NaN) {
 	alert("You have entered a bullshit!");
 	return;
     }
