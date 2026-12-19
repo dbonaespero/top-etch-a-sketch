@@ -8,5 +8,6 @@ for (let row = 1; row <= 16; row++) {
     for (let column = 1; column <= 16; column++) {
 	let bar = document.createElement("div");
 	rowContainer.appendChild(bar);
+	bar.classList.add("bar");
     }
 }
