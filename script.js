@@ -1,9 +1,8 @@
 function incOpacity(elem) {
     let elemStyle = elem.getAttribute("style");
-    let currentOpacity = Number.parseFloat(elemStyle.substring(
-	(elemStyle.search("opacity: ") + "opacity: ".length),
-	(elemStyle.search("opacity: ") + "opacity: ".length + 3)
-    ));
+    let currentOpacity = Number.parseFloat(
+	getComputedStyle(elem).opacity
+    );
     if (currentOpacity <= 1.0) {
 	elem.style.opacity = `${currentOpacity + 0.1}`;
     }
@@ -30,7 +29,8 @@ function fillMainContainer(size) {
 function barPaintOver(event) {
     if (event.target.classList.contains("bar")) {
 	incOpacity(event.target);
-	event.target.style.backgroundColor = `rgb(${randRGB()} ${randRGB()} ${randRGB()})`;
+	event.target.style.backgroundColor =
+	    `rgb(${randRGB()} ${randRGB()} ${randRGB()})`;
     }
 }
 
