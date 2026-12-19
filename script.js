@@ -11,3 +11,11 @@ for (let row = 1; row <= 16; row++) {
 	bar.classList.add("bar");
     }
 }
+
+function barPaintOver(event) {
+    if (event.target.classList.contains("bar")) {
+	event.target.style.backgroundColor = "grey";
+    }
+}
+
+document.addEventListener("mouseover", barPaintOver);
