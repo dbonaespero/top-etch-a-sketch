@@ -1,3 +1,7 @@
+function randRGB() {
+    return Math.floor(Math.random() * 256);
+}
+
 function fillMainContainer(size) {
     for (let row = 1; row <= size; row++) {
 	let rowContainer = document.createElement("div");
@@ -13,7 +17,7 @@ function fillMainContainer(size) {
 
 function barPaintOver(event) {
     if (event.target.classList.contains("bar")) {
-	event.target.style.backgroundColor = "grey";
+	event.target.style.backgroundColor = `rgb(${randRGB()} ${randRGB()} ${randRGB()})`;
     }
 }
 
