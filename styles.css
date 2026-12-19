@@ -20,3 +20,8 @@
     border: 2px solid black;
     flex: 0 0 auto;
 }
+
+.change-size-btn {
+    margin: 20px;
+    padding: 10px;
+}

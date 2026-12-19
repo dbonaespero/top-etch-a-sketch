@@ -19,3 +19,5 @@ function barPaintOver(event) {
 }
 
 mainContainer.addEventListener("mouseover", barPaintOver);
+
+
