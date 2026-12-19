@@ -7,18 +7,21 @@
 .main-container {
     display: flex;
     flex-direction: column;
+    width: 960px;
+    height: 960px;
 }
 
 .row-container {
     display: flex;
-    flex: 0 0 auto;
+    flex: auto;
 }
 
 .bar {
-    width: 50px;
-    height: 50px;
+    /*width: 50px;
+    height: 50px;*/
     border: 2px solid black;
-    flex: 0 0 auto;
+    padding: 10px;
+    flex: auto;
 }
 
 .change-size-btn {
